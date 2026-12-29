@@ -27,6 +27,18 @@
 
           nativeBuildInputs = [ pkgs.pkg-config ];
 
+          # proot-backed Nix cannot `cp -p` the flake source, which is what the
+          # default unpackPhase does. Copy without preserving permissions and
+          # make the tree writable. Harmless on a normal Nix install.
+          unpackPhase = ''
+            runHook preUnpack
+            mkdir -p source
+            cp -r "$src"/. source/
+            chmod -R u+w source
+            runHook postUnpack
+          '';
+          sourceRoot = "source";
+
           doCheck = true;
 
           # Debug info is what exhausted the runner's disk: the test binaries link
