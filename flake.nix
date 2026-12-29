@@ -34,9 +34,8 @@
           # of megabytes. The check is that the code builds and the tests pass,
           # not that the artifacts are debuggable.
           CARGO_PROFILE_DEV_DEBUG = "0";
-          CARGO_PROFILE_DEV_INCREMENTAL = "0";
+          CARGO_PROFILE_DEV_INCREMENTAL = "false";
           CARGO_PROFILE_TEST_DEBUG = "0";
-          CARGO_PROFILE_TEST_INCREMENTAL = "0";
 
           meta = {
             description = "Capability-mediated runtime for autonomous agents";
