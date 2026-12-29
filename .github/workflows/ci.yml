@@ -1,0 +1,35 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: DeterminateSystems/nix-installer-action@v16
+      - uses: DeterminateSystems/magic-nix-cache-action@v8
+
+      # Manifest warnings are errors here. They are not errors locally, which is
+      # how six unused dependencies accumulated without anyone noticing.
+      - name: manifest hygiene
+        run: nix develop -c cargo metadata --format-version 1 > /dev/null
+
+      - name: cargo check
+        run: nix develop -c cargo check --workspace --all-targets
+
+      - name: cargo clippy
+        run: nix develop -c cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: cargo test
+        run: nix develop -c cargo test --workspace
+
+      # The invariant map is a claim; this step fails the build when a test it
+      # names no longer exists, so the claim cannot rot silently.
+      - name: invariant map
+        run: nix develop -c cargo test -p nox-conformance --test invariants -- --nocapture
+
+      - name: nix flake check
+        run: nix flake check

@@ -1,0 +1,12 @@
+language nox 0.1;
+
+program InstallResearchSkill() -> InstalledPackage
+  effects { Install, Human, Spend }
+{
+  let pkg = install oci"ghcr.io/noesyx/research@sha256:abc" with caps {
+    fs.read(path"workspace/**"),
+    net.connect(host"api.example.com"),
+    model.call(tier: mid)
+  };
+  return pkg;
+}

@@ -1,0 +1,30 @@
+[package]
+name = "safetyd"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+description = "Nox capability, budget and policy daemon"
+
+[lib]
+name = "safetyd"
+path = "src/lib.rs"
+
+[[bin]]
+name = "safetyd"
+path = "src/main.rs"
+
+[[bin]]
+name = "nox-landlock-probe"
+path = "src/bin/landlock-probe.rs"
+
+[dependencies]
+nox-ipc = { workspace = true }
+nox-lang = { workspace = true }
+nox-policy = { workspace = true }
+nox-enforce = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+libc = "0.2.169"

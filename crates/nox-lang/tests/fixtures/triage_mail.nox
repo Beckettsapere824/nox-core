@@ -1,0 +1,11 @@
+language nox 0.1;
+
+program TriageMail(mail: Untrusted<Mail>) -> Summary
+  effects { Model, Memory.Write }
+{
+  let parsed: Structured<MailFacts> = perform Model.parse(
+    mail, schema MailFacts { sender: String, topic: String, urgency: Int }
+  );
+  perform Memory.append(claim_from(parsed));
+  return summarize(parsed);
+}

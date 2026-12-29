@@ -1,0 +1,27 @@
+[package]
+name = "toolbroker"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+description = "Nox tool broker"
+
+[lib]
+name = "toolbroker"
+path = "src/lib.rs"
+
+[[bin]]
+name = "toolbroker"
+path = "src/main.rs"
+
+[[bin]]
+name = "toolbroker-demo"
+path = "src/bin/demo.rs"
+
+[dependencies]
+nox-core = { workspace = true }
+nox-lang = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }

@@ -1,0 +1,12 @@
+language nox 0.1;
+
+program RevokeWorker(worker: AgentInstance) -> Unit
+  effects { Tool, Memory.Write }
+{
+  revoke(worker.caps);
+  let pending = perform Tool.list_pending(worker.id);
+  for action in pending max 100 {
+    perform Tool.compensate(action.id);
+  }
+  perform Memory.append(audit_record(worker.id, "revoked"));
+}

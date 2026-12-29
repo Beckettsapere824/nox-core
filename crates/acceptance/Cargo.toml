@@ -1,0 +1,24 @@
+[package]
+name = "nox-acceptance"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+description = "Nox end-to-end acceptance tests"
+
+[lib]
+name = "nox_acceptance"
+path = "src/lib.rs"
+
+# The library is only a marker; every dependency below is used by the tests.
+[dev-dependencies]
+agentd = { path = "../agentd" }
+memoryd = { path = "../memoryd" }
+modeld = { path = "../modeld" }
+nox-conformance = { workspace = true }
+nox-lang = { workspace = true }
+packaged = { path = "../packaged" }
+safetyd = { workspace = true }
+sha2 = { workspace = true }
+toolbroker = { path = "../toolbroker" }

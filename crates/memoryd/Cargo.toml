@@ -1,0 +1,43 @@
+[package]
+name = "memoryd"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+description = "Nox event log and memory daemon"
+
+[lib]
+name = "memoryd"
+path = "src/lib.rs"
+
+[[bin]]
+name = "memoryd"
+path = "src/main.rs"
+
+[[bin]]
+name = "memoryd-log-writer"
+path = "src/bin/log-writer.rs"
+
+[[bin]]
+name = "memoryd-context-demo"
+path = "src/bin/context-demo.rs"
+
+[[bin]]
+name = "memoryd-correction-demo"
+path = "src/bin/correction-demo.rs"
+
+[[bin]]
+name = "memoryd-replay-demo"
+path = "src/bin/replay-demo.rs"
+
+[[bin]]
+name = "memoryd-deletion-demo"
+path = "src/bin/deletion-demo.rs"
+
+[dependencies]
+nox-events = { workspace = true }
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }

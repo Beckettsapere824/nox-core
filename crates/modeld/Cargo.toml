@@ -1,0 +1,31 @@
+[package]
+name = "modeld"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+description = "Nox model routing daemon"
+
+[lib]
+name = "modeld"
+path = "src/lib.rs"
+
+[[bin]]
+name = "modeld"
+path = "src/main.rs"
+
+[[bin]]
+name = "modeld-routing-demo"
+path = "src/bin/routing-demo.rs"
+
+[[bin]]
+name = "modeld-oracle-demo"
+path = "src/bin/oracle-demo.rs"
+
+[dependencies]
+nox-core = { workspace = true }
+safetyd = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }

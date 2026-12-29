@@ -1,0 +1,40 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/config",
+    "crates/conformance",
+    "crates/core",
+    "crates/doctor",
+    "crates/enforce",
+    "crates/events",
+    "crates/ipc",
+    "crates/nox-lang",
+    "crates/policy",
+    "crates/agentd",
+    "crates/safetyd",
+    "crates/memoryd",
+    "crates/modeld",
+    "crates/toolbroker",
+    "crates/packaged",
+    "crates/acceptance",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+repository = "https://github.com/Beckettsapere824/nox-core"
+publish = false
+
+[workspace.dependencies]
+nox-core = { path = "crates/core" }
+nox-conformance = { path = "crates/conformance", version = "0.1.0" }
+nox-enforce = { path = "crates/enforce", version = "0.1.0" }
+nox-events = { path = "crates/events", version = "0.1.0" }
+nox-ipc = { path = "crates/ipc", version = "0.1.0" }
+nox-lang = { path = "crates/nox-lang", version = "0.1.0" }
+nox-policy = { path = "crates/policy", version = "0.1.0" }
+safetyd = { path = "crates/safetyd", version = "0.1.0" }
+serde = { version = "1.0.217", features = ["derive"] }
+serde_json = "1.0.138"
+sha2 = "0.10.9"

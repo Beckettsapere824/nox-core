@@ -1,0 +1,16 @@
+[package]
+name = "nox-config"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+description = "Nox state layout, per-service config and user unit templates"
+
+[lib]
+name = "nox_config"
+path = "src/lib.rs"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }

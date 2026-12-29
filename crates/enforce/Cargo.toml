@@ -1,0 +1,19 @@
+[package]
+name = "nox-enforce"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+description = "Nox enforcement profiles: IR to bwrap, Landlock, seccomp and systemd"
+
+[lib]
+name = "nox_enforce"
+path = "src/lib.rs"
+
+[dependencies]
+nox-lang = { workspace = true }
+libc = "0.2.169"
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }

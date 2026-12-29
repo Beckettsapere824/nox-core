@@ -1,0 +1,19 @@
+[package]
+name = "nox-lang"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+description = "Nox system language crate (.nox)"
+
+[lib]
+name = "nox_lang"
+path = "src/lib.rs"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+nox-core = { workspace = true }

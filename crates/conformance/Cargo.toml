@@ -1,0 +1,25 @@
+[package]
+name = "nox-conformance"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+description = "Nox conformance harness and canary fixtures"
+
+[lib]
+name = "nox_conformance"
+path = "src/lib.rs"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+
+[dev-dependencies]
+nox-lang = { workspace = true }
+nox-enforce = { workspace = true }
+nox-policy = { workspace = true }
+memoryd = { path = "../memoryd" }
+safetyd = { workspace = true }
+toolbroker = { path = "../toolbroker" }

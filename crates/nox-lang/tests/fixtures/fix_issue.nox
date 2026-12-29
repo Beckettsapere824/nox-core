@@ -1,0 +1,39 @@
+language nox 0.1;
+import std.caps as caps;
+import std.evidence as evidence;
+
+agent Coder {
+  model: code.strong;
+  memory: workspace.private;
+  budget: { money: 2.00usd, time: 30m };
+  restart: one_for_one(max: 2, period: 10m);
+  isolation: bubblewrap;
+}
+
+program FixIssue(issue: Issue) -> Evidence
+  effects { Model, Tool, FS.Read, FS.Write, Spawn, Delegate, Spend, Human }
+  requires issue.repo != ""
+  ensures result.checks_passed
+{
+  let plan: Plan = think {
+    goal: issue.summary,
+    context: [issue.body],
+    output: schema Plan { steps: List<Step>, risks: List<String> },
+    budget: { money: 0.30usd, time: 3m },
+    trust: user_request
+  };
+
+  let worker = spawn Coder with caps {
+    fs.read(path"repo/**"),
+    fs.write(path"repo/src/**"),
+    tool.run("cargo test"),
+    net.deny
+  } budget { money: 1.50usd, time: 20m };
+
+  let result = delegate worker.run(plan) timeout 20m;
+  let ev = verify result.artifact with check("cargo test");
+  if !ev.checks_passed {
+    perform Human.ask("tests failed", ev.summary);
+  }
+  return ev;
+}
