@@ -1,5 +1,5 @@
 {
-  description = "Nox — next generation of Linux system runtime";
+  description = "Nox — a capability-mediated runtime for autonomous agents";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -12,40 +12,36 @@
             inherit system;
             pkgs = nixpkgs.legacyPackages.${system};
           });
+
+      # This repository does not vendor its dependencies, so the build cannot run
+      # `--offline`: a Nix build has no network. `cargoLock` is the answer — it
+      # turns every crate in Cargo.lock into a fixed-output derivation fetched
+      # before the sandbox starts, so the sandboxed build itself needs no network
+      # and the lock file stays the single source of truth.
       noxPackage = pkgs:
-        pkgs.stdenv.mkDerivation {
+        pkgs.rustPlatform.buildRustPackage {
           pname = "nox";
           version = "0.1.0";
           src = self;
-          nativeBuildInputs = [ pkgs.cargo pkgs.rustc pkgs.pkg-config ];
-          CARGO_NET_OFFLINE = "true";
-          # proot-backed Nix cannot cp -p the flake source directory.
-          unpackPhase = ''
-            runHook preUnpack
-            mkdir -p source
-            cp -r "$src"/. source/
-            chmod -R u+w source
-            runHook postUnpack
-          '';
-          sourceRoot = "source";
-          # Debug profile on purpose: with proot the optimising backend of
-          # rustc segfaults while compiling cedar-policy-core (T44). The check
-          # is about the workspace building and testing, not about codegen
-          # quality; release builds happen in the dev shell.
-          buildPhase = ''
-            runHook preBuild
-            cargo test --workspace --offline
-            cargo build --workspace --offline
-            runHook postBuild
-          '';
-          installPhase = ''
-            runHook preInstall
-            mkdir -p "$out/bin"
-            for bin in agentd safetyd memoryd modeld toolbroker packaged; do
-              cp "target/debug/$bin" "$out/bin/$bin"
-            done
-            runHook postInstall
-          '';
+          cargoLock.lockFile = ./Cargo.lock;
+
+          nativeBuildInputs = [ pkgs.pkg-config ];
+
+          doCheck = true;
+
+          # Debug info is what exhausted the runner's disk: the test binaries link
+          # dozens of rlibs each and a debug build of this workspace is hundreds
+          # of megabytes. The check is that the code builds and the tests pass,
+          # not that the artifacts are debuggable.
+          CARGO_PROFILE_DEV_DEBUG = "0";
+          CARGO_PROFILE_DEV_INCREMENTAL = "0";
+          CARGO_PROFILE_TEST_DEBUG = "0";
+          CARGO_PROFILE_TEST_INCREMENTAL = "0";
+
+          meta = {
+            description = "Capability-mediated runtime for autonomous agents";
+            license = pkgs.lib.licenses.asl20;
+          };
         };
     in
     {
